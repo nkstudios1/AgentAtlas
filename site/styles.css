@@ -16,3 +16,14 @@ body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); c
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .steps article { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
 .steps h2 { font-size: 1.1rem; margin-top: 0; }
+.brand { color: var(--text); font-weight: bold; text-decoration: none; }
+.narrow { max-width: 560px; }
+label { display: block; margin-bottom: 16px; }
+.narrow input, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+button.button { border: 0; font: inherit; cursor: pointer; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.extra { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.narrow .extra input { flex: 1 1 160px; width: auto; }
+.narrow input[type="checkbox"] { display: inline; width: auto; }
+fieldset { border: 1px solid var(--border); border-radius: 8px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What you offer | AgentAtlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="services.js"></script>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="index.html">AgentAtlas</a>
+  </header>
+
+  <main class="wrap narrow">
+    <p>Step 2 of 5</p>
+    <h1>What you offer</h1>
+    <p>These details will be public. Don't enter anything private.</p>
+
+    <form id="offer-form">
+      <label>Currency
+        <input name="currency" required maxlength="3" value="NGN">
+      </label>
+
+      <h2>Services</h2>
+      <div id="services"></div>
+      <button type="button" id="add-service">+ Add a service</button>
+
+      <fieldset>
+        <legend>Open days</legend>
+        <label><input type="checkbox" name="days" value="Monday"> Monday</label>
+        <label><input type="checkbox" name="days" value="Tuesday"> Tuesday</label>
+        <label><input type="checkbox" name="days" value="Wednesday"> Wednesday</label>
+        <label><input type="checkbox" name="days" value="Thursday"> Thursday</label>
+        <label><input type="checkbox" name="days" value="Friday"> Friday</label>
+        <label><input type="checkbox" name="days" value="Saturday"> Saturday</label>
+        <label><input type="checkbox" name="days" value="Sunday"> Sunday</label>
+      </fieldset>
+
+      <label>Customer email
+        <input name="email" type="email" required>
+      </label>
+      <label>Customer phone (optional)
+        <input name="phone" type="tel" maxlength="20">
+      </label>
+
+      <p><a href="get-started.html">Back</a></p>
+      <button class="button" type="submit">Save and continue</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+
+  <template id="service-template">
+    <div class="card service">
+      <label>Service name
+        <input data-key="name" required maxlength="60" placeholder="Wig repair">
+      </label>
+      <label>Starting price (leave empty for "ask for a quote")
+        <input data-key="price" type="number" min="0" step="any">
+      </label>
+      <label>Description (optional)
+        <input data-key="description" maxlength="160">
+      </label>
+      <div class="extras"></div>
+      <button type="button" class="add-extra">+ Add your own field</button>
+      <button type="button" class="remove-service">Remove service</button>
+    </div>
+  </template>
+
+  <template id="extra-template">
+    <div class="extra">
+      <input data-key="label" required maxlength="40" placeholder="Field name, e.g. Duration" aria-label="Field name">
+      <input data-key="value" required maxlength="100" placeholder="Value, e.g. 2 hours" aria-label="Field value">
+      <button type="button" class="remove-extra">Remove</button>
+    </div>
+  </template>
+</body>
+</html>

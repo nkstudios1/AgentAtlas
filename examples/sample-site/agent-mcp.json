@@ -1,0 +1,7 @@
+{
+  "protocol": "agentic-web-agent-mcp/v1",
+  "network": "cam",
+  "front_man": "cam_assistant",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

@@ -1,0 +1,14 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/cam.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/agentic-web.json
+  Access-Control-Allow-Origin: *
+/.well-known/agentic-web-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

@@ -1,0 +1,3 @@
+Upload everything in this zip to the TOP folder of your website, keeping the folders.
+Your existing pages are not replaced. Use vercel.json on Vercel or _headers on Netlify.
+If you already have either file, merge them by hand.

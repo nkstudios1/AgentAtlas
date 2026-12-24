@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your business | AgentAtlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="get-started.js"></script>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="index.html">AgentAtlas</a>
+  </header>
+
+  <main class="wrap narrow">
+    <p>Step 1 of 5</p>
+    <h1>Your business</h1>
+    <p>These details will be public. Don't enter anything private.</p>
+
+    <form id="business-form">
+      <label>Business name
+        <input name="name" required maxlength="60" autocomplete="organization">
+      </label>
+      <label>Category
+        <input name="category" required maxlength="40" placeholder="Bakery">
+      </label>
+      <label>Location
+        <input name="location" required maxlength="80" placeholder="Yaba, Lagos">
+      </label>
+      <label>Short description
+        <textarea name="description" required maxlength="200" rows="3"></textarea>
+      </label>
+      <label>Website address
+        <input name="website" type="url" required placeholder="https://yourbusiness.com">
+      </label>
+      <button class="button" type="submit">Save and continue</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
