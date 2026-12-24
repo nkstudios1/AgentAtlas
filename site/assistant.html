@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask AgentAtlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="assistant.js"></script>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="index.html">AgentAtlas</a>
+  </header>
+
+  <main class="wrap">
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h1 id="assistant-heading">Ask AgentAtlas</h1>
+      <p>It finds listed businesses and asks their agents, after you allow it.</p>
+      <p class="assistant-note">Your messages go to the AI provider you choose below. Listed businesses are not vetted.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

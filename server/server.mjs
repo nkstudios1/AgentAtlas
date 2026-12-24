@@ -7,6 +7,7 @@ import { lookup } from "node:dns/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getSecret, getListings, saveListing } from "./storage.mjs";
+import { buildManifest, buildNetwork } from "./agents.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = path.join(root, "site");
@@ -84,7 +85,12 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/ja
 
 http.createServer(async (request, response) => {
   const send = (status, body, type = "application/json") => {
-    response.writeHead(status, { "content-type": `${type}; charset=utf-8`, "cache-control": "no-store" });
+    const headers = { "content-type": `${type}; charset=utf-8`, "cache-control": "no-store" };
+    // Locks down the runtime's sandbox, as the official kit requires.
+    if (request.url.startsWith("/runtime/sandbox-worker.js")) {
+      headers["content-security-policy"] = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
+    }
+    response.writeHead(status, headers);
     response.end(body);
   };
   const json = (data, status = 200) => send(status, JSON.stringify(data));
@@ -109,6 +115,13 @@ http.createServer(async (request, response) => {
     }
 
     if (route === "/api/listings") return json(await getListings());
+
+    // AgentAtlas's own agent files. They are built fresh so new listings are included.
+    if (route === "/agent-manifest.json") return json(buildManifest(await getListings()));
+    if (route === "/atlas.network.json") return json(buildNetwork(await getListings()));
+    if (route === "/assistant.css") {
+      return send(200, await readFile(path.join(root, "tools/agentify-website/templates/assistant.css")), "text/css");
+    }
 
     const file = path.join(site, route.endsWith("/") ? `${route}index.html` : route);
     if (!file.startsWith(site + path.sep)) return send(404, "Not found", "text/plain");
